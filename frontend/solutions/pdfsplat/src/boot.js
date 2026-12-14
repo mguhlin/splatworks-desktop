@@ -11,7 +11,7 @@
   try {
     if (!globalThis.pdfjsLib || !globalThis.PDFLib || !globalThis.JSZip)
       throw new Error('Required PDF libraries are missing.');
-    if (location.protocol === 'file:') {
+    if (location.protocol === 'file:' || location.protocol === 'wails:') {
       // PDF.js can render using its local main-thread worker implementation.
       // A file-origin Worker cannot load a sibling file in all browsers.
       await load('../../vendor/pdf.worker.min.js');

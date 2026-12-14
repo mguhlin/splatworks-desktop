@@ -89,6 +89,7 @@ pages = [dest / tool['source'] / 'index.html' for tool in registry]
 pages += list((dest / 'solutions/CipherSplat').glob('*.html'))
 for page in dict.fromkeys(pages):
     text = page.read_text(encoding='utf-8')
+    text = re.sub(r'<!-- search-discovery:start -->.*?<!-- search-discovery:end -->', '', text, flags=re.S)
     text = re.sub(r'<!-- splat-privacy:start -->.*?<!-- splat-privacy:end -->', '', text)
     text = re.sub(r'\s*<meta http-equiv="Content-Security-Policy"[^>]*>', '', text)
     # These files are adapted below. Integrity is verified for the complete
@@ -109,6 +110,9 @@ for page in dict.fromkeys(pages):
 
 boot = dest / 'solutions/pdfsplat/src/boot.js'
 text = boot.read_text(encoding='utf-8').replace("void load('../../assets/js/tool-launcher.js?v=2', true).catch(console.error);", '/* Desktop shell supplies the installed tool switcher. */')
+# WebKit custom schemes cannot create module workers. Preload the maintained
+# classic handler only there; normal HTTP webviews keep their real PDF worker.
+text = text.replace("if (location.protocol === 'file:') {", "if (location.protocol === 'file:' || location.protocol === 'wails:') {")
 boot.write_text(text, encoding='utf-8')
 
 subprocess.run(['node', str(ROOT/'scripts/adapt-tools.mjs')], check=True)

@@ -1,3 +1,10 @@
+The bundled browser snapshot now includes the SplatWorks v3.1.53 security
+refresh: maintained PDF, diagram and sanitization engines, compatible office
+and media dependency fixes, and complete local runtime assets. Update by
+replacing the whole package after saving work. Existing downloaded installers
+retain their earlier code. Signing and physical-device qualification remain
+separate from the automated release checks below.
+
 This preview fixes VideoSplat recording permissions in the combined desktop app
 and gives its fourteen apps a consistent interface.
 

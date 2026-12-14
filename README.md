@@ -82,7 +82,7 @@ MediaSplat trims, splits, joins, burns subtitles, and generates transcripts. Its
 
 ## Smaller standalone apps
 
-[Download GIFsplat, CipherSplat, QRSplat, ImageSplat, AudioSplat and VideoSplat](https://github.com/mguhlin/splatworks-desktop/releases/tag/tools-v1.0.0-rc.5). Each has its own executable, installer and icon, with native saves and unsaved-work protection. The GIF, QR and image editions omit PDF/OCR engines. These are 1.0 release candidates pending developer signing and physical validation. See [standalone scope and build instructions](docs/STANDALONE.md).
+[Download GIFsplat, CipherSplat, QRSplat, ImageSplat, AudioSplat and VideoSplat](https://github.com/mguhlin/splatworks-desktop/releases/tag/tools-v1.0.0-rc.6). Each has its own executable, installer and icon, with native saves and unsaved-work protection. The GIF, QR and image editions omit PDF/OCR engines. These are 1.0 release candidates pending developer signing and physical validation. See [standalone scope and build instructions](docs/STANDALONE.md).
 
 See the [1.0 release contract](docs/1.0.md) for feature scope and stable-publication requirements.
 
@@ -139,7 +139,7 @@ or actual file-picker behavior. See [Desktop security boundaries](SECURITY.md).
 To import a reviewed browser-tools revision:
 
 ```sh
-python3 scripts/sync-tools.py ../drawsplat_github
+python3 scripts/sync-tools.py ../splatworks
 python3 scripts/check-assets.py
 ```
 
@@ -155,3 +155,17 @@ AGPL-3.0-or-later, retaining the upstream SplatWorks license and notices. See
 [LICENSE](LICENSE), [COPYING](COPYING), [NOTICE.md](NOTICE.md), and
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). User documents and keys remain
 their owners' content. This desktop edition is not an all-Go rewrite of the tools.
+
+## Bundled security refresh
+
+The suite and standalone tools import the maintained browser source used for
+SplatWorks v3.1.53. Bundled PDF.js, Mermaid and DOMPurify libraries and the media
+and office dependency locks are refreshed together. PDF parsing keeps code
+evaluation disabled; custom-scheme WebKit windows preload the local PDF handler
+where module workers are unavailable. Fonts, CMaps, WASM assets and license
+notices remain bundled for offline use.
+
+Browser-site changes do not update an installed app. Replace the complete native
+package after exporting or saving your work, and verify its SHA-256 sidecar.
+Release candidates remain unsigned evaluation builds with the qualification
+limits in docs/SIGNING.md and docs/VALIDATION.md.

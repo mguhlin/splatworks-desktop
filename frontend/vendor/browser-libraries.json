@@ -1,0 +1,12 @@
+{
+  "versions": {
+    "pdfjs-dist": "6.5.438",
+    "mermaid": "12.4.1",
+    "dompurify": "3.5.1"
+  },
+  "sha256": {
+    "vendor/pdf.min.js": "7aa485e4ba57ef103e00f05b5550878e3dd221a0b197e66d111fb5ad374f9373",
+    "vendor/pdf.worker.min.js": "a7ee1aec3d51b08866555a2dddf5ebc4fe845c11c8e96385397a02bd598a1e7d",
+    "vendor/mermaid.min.js": "df92598d7dc33e814a8509b2b80b70a0e2cc76c524e0ae53181181731b43fe14"
+  }
+}

@@ -22,6 +22,7 @@ for name in ['processor.mjs','pixels.mjs','backgrounds.mjs','background-source.m
     copy('solutions/backdropsplat/'+name)
 for tool in tools:
     page=web/tool['source']/'index.html';text=page.read_text(encoding='utf-8')
+    text=re.sub(r'<!-- search-discovery:start -->.*?<!-- search-discovery:end -->','',text,flags=re.S)
     text=re.sub(r'<!-- splat-privacy:start -->.*?<!-- splat-privacy:end -->','',text,flags=re.S)
     text=re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>','',text)
     text=re.sub(r'<link[^>]+rel="manifest"[^>]*>','',text)

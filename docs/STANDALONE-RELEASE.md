@@ -1,3 +1,10 @@
+The bundled browser snapshot now includes the SplatWorks v3.1.53 security
+refresh: maintained PDF, diagram and sanitization engines, compatible office
+and media dependency fixes, and complete local runtime assets. Update by
+replacing the whole package after saving work. Existing downloaded installers
+retain their earlier code. Signing and physical-device qualification remain
+separate from the automated release checks below.
+
 1.0 release candidates for GIFsplat, CipherSplat, QRSplat, ImageSplat, AudioSplat and VideoSplat.
 
 CipherSplat adopts the streamlined CipherEnc workspace while retaining its name and file compatibility. It adds automatic input detection, local OpenPGP key import and fingerprints, compressed and verified file encryption, native automatic saves, safe restoration including empty directories, and Help that preserves open work. PDFSplat opens new compressed CipherSplat PDF packages and verifies its own protected PDFs before saving.

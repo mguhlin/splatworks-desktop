@@ -1,3 +1,20 @@
+# Distribution security refresh
+
+Prepared candidates: suite `v1.0.0-rc.21` and standalones `tools-v1.0.0-rc.6`.
+The browser source is the SplatWorks v3.1.53 distribution refresh, imported from
+an explicit committed checkout. New releases must pass the existing platform,
+asset-integrity, browser, Go security and package checks before publication.
+Signing and physical-device approval remain open; keep candidate suffixes.
+
+Source imports omit public website search metadata from installed apps. Nested
+browser runtime files remain bundled, PDF.js code evaluation stays disabled,
+and WebKit custom-scheme windows preload the local classic PDF handler. Browser
+and native downloads must be replaced as complete packages to receive updates.
+
+The existing active checkout has unrelated edits to README.md, SESSION_NOTES.md,
+docs/STANDALONE.md, playwright.config.js and tests/browser-parity.spec.js. They
+remain untouched; this work uses an isolated checkout.
+
 # SplatWorks Desktop development handoff
 
 The fourteen-app suite is published as `v1.0.0-rc.19`, source `0af1ab4`.

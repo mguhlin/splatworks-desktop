@@ -87,9 +87,11 @@ test('two offline workspaces retain open PDFs and export a valid edited copy',as
 
 test('CipherSplat packages open in PDFsplat and reject modified bytes',async({page})=>{
   await page.goto('/#ciphersplat');const cipher=page.frameLocator('#tool-ciphersplat');
+  await expect.poll(()=>cipher.locator('html').evaluate(root=>!root.inert&&document.readyState==='complete'&&!!window.CipherSplatWorkspace)).toBe(true);
   await cipher.locator('#password').fill('desktop compatibility test password');
   const download=page.waitForEvent('download');
   await cipher.locator('#fileInput').setInputFiles({name:'handout.pdf',mimeType:'application/pdf',buffer:await sourcePDF()});
+  await expect(cipher.locator('#resultPanel')).toBeVisible();
   await expect(cipher.locator('#resultTitle')).toContainText('Encryption complete');
   const file=await download;
   const bytes=await require('fs/promises').readFile(await file.path());expect(bytes.subarray(0,8).toString()).toBe('CSPCS4!!');

@@ -3,3 +3,11 @@
 # A release embeds this snapshot verbatim. Windows checkout must not rewrite
 # vendored scripts or invalidate the reviewed SHA-256 asset manifest.
 /frontend/** -text
+
+# Preserve upstream notices and significant whitespace in vendored bundles.
+/frontend/vendor/*.min.js -diff -whitespace
+/frontend/vendor/pdf-assets/** -whitespace linguist-vendored
+/frontend/vendor/*LICENSE* -whitespace linguist-vendored
+/frontend/solutions/*/licenses/** -whitespace linguist-vendored
+/frontend/solutions/*/assets/*.js -diff -whitespace
+/frontend/splatworks/*/assets/*.js -diff -whitespace
