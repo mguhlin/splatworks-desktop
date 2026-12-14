@@ -1,19 +1,31 @@
-# Distribution security refresh
+# Published distribution security refresh
 
-Prepared candidates: suite `v1.0.0-rc.22` and standalones `tools-v1.0.0-rc.7`.
-The browser source is the SplatWorks v3.1.53 distribution refresh, imported from
-an explicit committed checkout. New releases must pass the existing platform,
-asset-integrity, browser, Go security and package checks before publication.
-Signing and physical-device approval remain open; keep candidate suffixes.
+The fourteen-app suite is [v1.0.0-rc.22](https://github.com/mguhlin/splatworks-desktop/releases/tag/v1.0.0-rc.22).
+The six standalone tools are [tools-v1.0.0-rc.7](https://github.com/mguhlin/splatworks-desktop/releases/tag/tools-v1.0.0-rc.7).
+Both are built from native source `9a2ba4f` with Go 1.27.5 and the maintained
+browser snapshot for SplatWorks v3.1.53. The embedded PDF password engine uses
+the same patched Go release; its bootstrap/app/worker requests are fingerprinted.
 
-Source imports omit public website search metadata from installed apps. Nested
-browser runtime files remain bundled, PDF.js code evaluation stays disabled,
-and WebKit custom-scheme windows preload the local classic PDF handler. Browser
-and native downloads must be replaced as complete packages to receive updates.
+- [Suite release workflow](https://github.com/mguhlin/splatworks-desktop/actions/runs/49206709808): all platform jobs and 188 Chromium/WebKit checks passed.
+- [Standalone release workflow](https://github.com/mguhlin/splatworks-desktop/actions/runs/49206710275): all three platform builds and release gates passed.
+- All 1991 bundled snapshot hashes and HTML runtime paths passed validation.
+- Public availability and SHA-256 sidecars were checked for all 98 files. Payload
+  digests match GitHub's uploaded-file digests. The downloaded Linux suite also
+  matches its public checksum and reports Go 1.27.5 in its binary build metadata.
+- Go unit/race tests and reachable-vulnerability scans passed. The paired PDF
+  engine passed native/WASM vulnerability scans and form/password/offline checks.
 
-The existing active checkout has unrelated edits to README.md, SESSION_NOTES.md,
-docs/STANDALONE.md, playwright.config.js and tests/browser-parity.spec.js. They
-remain untouched; this work uses an isolated checkout.
+The unpublished rc.21/tools rc.6 candidates were stopped at the Go vulnerability
+gate. Their tags remain in history. Do not reuse them or promote candidates by
+removing a suffix. Publisher signing and physical-device qualification remain
+open; runner-based native checks do not establish those approvals.
+
+The original checkout's unrelated edits remain preserved; the distribution work
+was completed in an isolated checkout. Browser source and deployment belong in
+mguhlin/drawsplat. Installed copies need a complete package replacement to receive
+updates; browser-site changes do not patch existing installers.
+
+## Earlier qualification and architecture notes
 
 # SplatWorks Desktop development handoff
 

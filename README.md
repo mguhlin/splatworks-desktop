@@ -100,7 +100,7 @@ No symlink to another checkout or external server is needed to build a release.
 
 ## Develop
 
-Install Go 1.27 or newer, Wails CLI **v2.17.1**, and the [Wails platform build dependencies](https://v2.wails.io/docs/gettingstarted/installation/).
+Install Go 1.27.5 or newer, Wails CLI **v2.17.1**, and the [Wails platform build dependencies](https://v2.wails.io/docs/gettingstarted/installation/).
 On Linux, use GTK 3 and WebKitGTK 4.1 development packages. Node.js is needed only
 for browser checks or rebuilding the upstream JavaScript bundle.
 
