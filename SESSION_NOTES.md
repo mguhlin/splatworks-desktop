@@ -1,6 +1,6 @@
 # Distribution security refresh
 
-Prepared candidates: suite `v1.0.0-rc.21` and standalones `tools-v1.0.0-rc.6`.
+Prepared candidates: suite `v1.0.0-rc.22` and standalones `tools-v1.0.0-rc.7`.
 The browser source is the SplatWorks v3.1.53 distribution refresh, imported from
 an explicit committed checkout. New releases must pass the existing platform,
 asset-integrity, browser, Go security and package checks before publication.

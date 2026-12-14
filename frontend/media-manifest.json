@@ -14,7 +14,7 @@
     }
   },
   "repository": "https://github.com/mguhlin/drawsplat",
-  "revision": "7f49555ffd686e0026d99a829eadeca6f285d97e",
+  "revision": "2f988f8d81999cf49b5dce77e0cbe83d8fd233d8",
   "files": {
     "solutions/audiosplat/LICENSE.md": "446a65c7525dfd8148f4158235a2b0b709aee26798a32792664638bd1888a911",
     "solutions/audiosplat/assets/ggml-worker-C2kuf4lM.js": "45ffcabcce9c86a2a7755170df471390075604fa9a3659e189418f79d317cc8e",

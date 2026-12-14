@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -95,7 +95,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       - name: Linux build dependencies
         if: runner.os == 'Linux'
         run: bash scripts/install-linux-build-deps.sh
@@ -124,7 +124,7 @@ jobs:
         shell: bash
         run: |
           version="${GITHUB_REF_NAME#v}"
-          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then version="1.0.0-rc.21"; fi
+          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then version="1.0.0-rc.22"; fi
           args=()
           if [[ "$RUNNER_OS" == "Linux" ]]; then args+=(-tags webkit2_41); fi
           wails build -platform '${{ matrix.target }}' "${args[@]}" -ldflags "-X main.version=$version"

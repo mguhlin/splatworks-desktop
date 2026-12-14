@@ -19,7 +19,7 @@
     } else {
       /* Desktop shell supplies the installed tool switcher. */
     }
-    await load('./app.bundle.js?v=fillable-pdf-1');
+    await load('./app.bundle.js?v=9f8017d20230');
   } catch (error) {
     const message = document.createElement('p');
     message.setAttribute('role', 'alert');

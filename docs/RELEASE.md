@@ -1,3 +1,8 @@
+Built with Go 1.27.5 to include the maintained standard-library security fixes.
+The embedded PDF password worker uses the same patched Go release. Unpublished
+candidate tags remain in history; only candidates passing every release gate
+receive downloadable installers.
+
 The bundled browser snapshot now includes the SplatWorks v3.1.53 security
 refresh: maintained PDF, diagram and sanitization engines, compatible office
 and media dependency fixes, and complete local runtime assets. Update by
