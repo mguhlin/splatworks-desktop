@@ -20,7 +20,7 @@ ignored = shutil.ignore_patterns('node_modules', 'downloads', 'test-results', 'p
 
 # Import committed inputs only; a developer's ignored caches are not release assets.
 tracked=set(subprocess.check_output(['git','-C',str(source),'ls-files','-z'],text=True).split('\0'))
-tracked_dirs={str(parent) for name in tracked if name for parent in Path(name).parents}
+tracked_dirs={parent.as_posix() for name in tracked if name for parent in Path(name).parents}
 def ignore_local(folder,names):
     denied=set(ignored(folder,names))
     for name in names:
@@ -44,7 +44,7 @@ for rel in ['vendor','splatworks/shared','assets/backgrounds','solutions/mediasp
     shutil.rmtree(dest/rel,ignore_errors=True)
     shutil.copytree(source/rel,dest/rel,ignore=ignore_local)
 # Bundle the exact images offered by the publication background picker.
-for item in json.loads((source/'splatworks/layoutsplat/whiteboard-catalog.json').read_text()):
+for item in json.loads((source/'splatworks/layoutsplat/whiteboard-catalog.json').read_text(encoding='utf-8')):
     copy_file(item['path'])
 for name in ['assets/smithsonian-animals/README.md','assets/coloring-book/README.md']:
     copy_file(name)
@@ -55,7 +55,7 @@ for app in ['gridsplat','writesplat']:
     notices=dest/'splatworks'/app/'dependency-notices'
     shutil.rmtree(notices,ignore_errors=True)
     records=[]
-    for rel,record in json.loads((folder/'package-lock.json').read_text())['packages'].items():
+    for rel,record in json.loads((folder/'package-lock.json').read_text(encoding='utf-8'))['packages'].items():
         if not rel or record.get('dev'):continue
         package=folder/rel
         files=[file for file in package.iterdir() if file.is_file() and re.match(r'(?i)^(license|licence|copying|notice)(?:[.\-_]|$)',file.name)]
@@ -68,7 +68,7 @@ for app in ['gridsplat','writesplat']:
             target=notices/name/file.name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(file,target)
         records.append({'package':rel,'version':record.get('version'),'license':record.get('license'),'source':record.get('resolved')})
     if app=='gridsplat':shutil.copy2(ROOT/'licenses/office/Saxes-5.0.1-LICENSE',notices/'Saxes-5.0.1-LICENSE')
-    (notices/'packages.json').write_text(json.dumps(records,indent=2)+'\n')
+    (notices/'packages.json').write_text(json.dumps(records,indent=2)+'\n',encoding='utf-8',newline='\n')
 copy_file('assets/brand/SplatWorks_logo.png')
 copy_file('scripts/build-pdfsplat.mjs')
 for name in ['app-language.js', 'pdf-ui-strings.js', 'pdf-language-loader.js', 'action-cards.js', 'widget-i18n.js']:
@@ -106,22 +106,22 @@ for page in dict.fromkeys(pages):
         main = re.search(r'<main\b.*?</main>', help_text, re.S).group(0)
         main = main.replace('<h1>', '<h1 id="helpPageTitle">', 1)
         text = text.replace('</body>', '<dialog id="workspaceHelp" aria-labelledby="helpPageTitle"><div class="help-close"><button id="closeWorkspaceHelp" type="button">Close help</button></div>' + main + '</dialog></body>')
-    page.write_text(text, encoding='utf-8')
+    page.write_text(text, encoding='utf-8', newline='\n')
 
 boot = dest / 'solutions/pdfsplat/src/boot.js'
 text = boot.read_text(encoding='utf-8').replace("void load('../../assets/js/tool-launcher.js?v=2', true).catch(console.error);", '/* Desktop shell supplies the installed tool switcher. */')
 # WebKit custom schemes cannot create module workers. Preload the maintained
 # classic handler only there; normal HTTP webviews keep their real PDF worker.
 text = text.replace("if (location.protocol === 'file:') {", "if (location.protocol === 'file:' || location.protocol === 'wails:') {")
-boot.write_text(text, encoding='utf-8')
+boot.write_text(text, encoding='utf-8', newline='\n')
 
 subprocess.run(['node', str(ROOT/'scripts/adapt-tools.mjs')], check=True)
-subprocess.run(['npm', 'ci', '--prefix',str(dest/'solutions/pdfsplat')], check=True)
+subprocess.run([shutil.which('npm') or 'npm', 'ci', '--prefix',str(dest/'solutions/pdfsplat')], check=True)
 subprocess.run(['node',str(dest/'scripts/build-pdfsplat.mjs')],check=True)
 
 # Export docs are kept as source material. The shell supplies a short offline
 # help page instead of navigating away from an open document.
-(dest / 'tools.json').write_text(json.dumps(all_tools, indent=2) + '\n', encoding='utf-8')
+(dest / 'tools.json').write_text(json.dumps(all_tools, indent=2) + '\n', encoding='utf-8', newline='\n')
 revision = subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip()
 files = {}
 owned = [t['source']+'/' for t in registry]+['vendor/','scripts/','docs/','assets/icons/','assets/brand/','assets/backgrounds/','assets/coloring-book/','assets/scratch-art/','assets/smithsonian-animals/','splatworks/shared/','solutions/mediasplat/ffmpeg/']
@@ -135,7 +135,7 @@ for tool in registry:
     name = tool['source'] + '/index.html'
     files[name] = hashlib.sha256((dest/name).read_bytes()).hexdigest()
 manifest = {'repository':'https://github.com/mguhlin/drawsplat', 'revision':revision, 'tools':[t['id'] for t in registry], 'files':dict(sorted(files.items()))}
-(dest/'source-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+(dest/'source-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
 shutil.copy2(source/'assets/brand/SplatWorks_logo.png', ROOT/'build/appicon.png')
 print(f'Imported {len(registry)} tools from DrawSplat {revision[:12]} ({len(files)} bundled files).')
 shutil.rmtree(dest/'solutions/pdfsplat/node_modules')

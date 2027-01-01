@@ -20,7 +20,7 @@
     "hyperformula": "3.3.0",
     "jszip": "^3.10.1",
     "lucide-react": "1.17.0",
-    "papaparse": "5.5.3",
+    "papaparse": "5.7.2",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },
@@ -41,17 +41,17 @@
     "prettier": "3.8.3",
     "typescript": "6.0.3",
     "typescript-eslint": "8.60.1",
-    "vite": "8.3.5",
+    "vite": "8.4.4",
     "vitest": "4.1.12"
   },
   "overrides": {
     "uuid": "11.1.1",
-    "minimatch": "11.0.10",
+    "minimatch": "11.0.33",
     "exceljs": {
       "unzipper": "0.12.5"
     },
     "archiver-utils": {
-      "glob": "14.0.6"
+      "glob": "15.0.21"
     }
   }
 }
