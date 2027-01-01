@@ -1,10 +1,6 @@
 const {test,expect}=require('@playwright/test');
-const {start,png,output}=require('./standalone-helpers');
+const {startSuite:suite,png}=require('./standalone-helpers');
 const tools=require('../tools.json');
-async function suite(page){
- // Reuse the native writer and CSP harness, while retaining the full installed registry.
- await start(page,'qrsplat');await page.unroute('**/app.json');await page.unroute('**/tools.json');await page.goto('/');await expect(page.locator('#appHome')).toBeVisible();
-}
 test('home centers the brand, fits all fourteen choices, and preserves open work',async({page})=>{
  await suite(page);expect(await page.evaluate(()=>SplatDesktop.frames.size)).toBe(0);await expect(page.locator('#homeApps button')).toHaveCount(14);
  for(const size of [{width:1360,height:900},{width:800,height:600},{width:390,height:844}]){
