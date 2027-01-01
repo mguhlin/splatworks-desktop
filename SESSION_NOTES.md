@@ -1,5 +1,29 @@
 # Desktop and standalone release candidates
 
+- [SplatWorks Desktop 1.0.0-rc.24](https://github.com/mguhlin/splatworks-desktop/releases/tag/v1.0.0-rc.24) · [Release checks](https://github.com/mguhlin/splatworks-desktop/actions/runs/53215037935)
+- [Six standalone apps 1.0.0-rc.9](https://github.com/mguhlin/splatworks-desktop/releases/tag/tools-v1.0.0-rc.9) · [Release checks](https://github.com/mguhlin/splatworks-desktop/actions/runs/53215037763)
+
+Both tags point at `ff461c0`. Desktop Home now opens office project files,
+lists apps open in this session and flags unsaved work. The shell reports save
+outcomes and hides browser-only navigation. GridSplat uses modal dialogs.
+The embedded browser tools came from mguhlin/drawsplat at `9b5f4342`.
+
+Both tag workflows passed 194 Playwright tests each. Native builds and package
+checks passed on Windows, macOS and Linux. Public download checks covered 42
+packages, seven runtime metadata files and 49 matching SHA-256 sidecars.
+The [update guide](https://splatworks.org/blog/splatworks-find-save-and-reopen.html)
+and [download catalog](https://splatworks.org/pages/download.html#desktop-apps)
+are maintained in mguhlin/drawsplat.
+
+Local Windows Chromium passed all 97 cases. Targeted Windows WebKit checks passed
+for the shell changes. The full local WebKit run had image and audio engine
+timeouts and a stalled worker. Keep these releases marked as previews pending
+publisher signing, notarization and physical-device qualification.
+
+## Prior handoff
+
+# Desktop and standalone release candidates
+
 - [SplatWorks Desktop 1.0.0-rc.23](https://github.com/mguhlin/splatworks-desktop/releases/tag/v1.0.0-rc.23) · [Release checks](https://github.com/mguhlin/splatworks-desktop/actions/runs/53199774363)
 - [Six standalone apps 1.0.0-rc.8](https://github.com/mguhlin/splatworks-desktop/releases/tag/tools-v1.0.0-rc.8) · [Release checks](https://github.com/mguhlin/splatworks-desktop/actions/runs/53199774567)
 

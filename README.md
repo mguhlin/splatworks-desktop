@@ -14,7 +14,7 @@ existing SplatWorks web tools provide the editors, import/export engines, OCR, a
 
 ## Install
 
-[Desktop 1.0.0-rc.23 packages and checksums](https://github.com/mguhlin/splatworks-desktop/releases/tag/v1.0.0-rc.23) · [Update guide](https://splatworks.org/blog/splatworks-desktop-rc23.html)
+[Desktop 1.0.0-rc.24 packages and checksums](https://github.com/mguhlin/splatworks-desktop/releases/tag/v1.0.0-rc.24) · [Update guide](https://splatworks.org/blog/splatworks-find-save-and-reopen.html)
 
 Unsigned candidates have no verified publisher signature or Apple notarization.
 Windows and macOS may show a publisher warning. Downloads include SHA-256
@@ -84,7 +84,7 @@ MediaSplat trims, splits, joins, burns subtitles, and generates transcripts. Its
 
 ## Smaller standalone apps
 
-[Download GIFsplat, CipherSplat, QRSplat, ImageSplat, AudioSplat and VideoSplat](https://github.com/mguhlin/splatworks-desktop/releases/tag/tools-v1.0.0-rc.8). Each has its own executable, installer and icon, with native saves and unsaved-work protection. The GIF, QR and image editions omit PDF/OCR engines. These are 1.0 release candidates pending developer signing and physical validation. See [standalone scope and build instructions](docs/STANDALONE.md).
+[Download GIFsplat, CipherSplat, QRSplat, ImageSplat, AudioSplat and VideoSplat](https://github.com/mguhlin/splatworks-desktop/releases/tag/tools-v1.0.0-rc.9). Each has its own executable, installer and icon, with native saves and unsaved-work protection. The GIF, QR and image editions omit PDF/OCR engines. These are 1.0 release candidates pending developer signing and physical validation. See [standalone scope and build instructions](docs/STANDALONE.md).
 
 See the [1.0 release contract](docs/1.0.md) for feature scope and stable-publication requirements.
 
