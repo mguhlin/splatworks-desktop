@@ -9,7 +9,7 @@ Choose a file beginning with the name of the app you want. Each app installs ind
 | QRSplat | Create and export QR codes. |
 | VideoSplat | Edit timelines, captions and audio, then export video. |
 
-This release rebuilds all six apps together, refreshes AudioSplat and VideoSplat dependencies, and improves the browser checks for editors that load scripts asynchronously. Camera, screen recording and codec support depend on the system webview and device permissions.
+The installed editors now show file status in the app header. Look for unsaved changes after an export, a cancelled save or an unsuccessful write. Browser navigation and introductory text have been simplified where the installed app supplies its own controls.
 
 ## Choose a download
 

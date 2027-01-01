@@ -1,9 +1,49 @@
 /* Desktop-only appearance: retain app-owned controls and document content. */
 (() => {
   const desktop=window.SplatDesktop;
-  if(desktop?.profile?.id!=='desktop')return;
+  if(!desktop)return;
   const id=desktop.toolId(location.pathname),office=['gridsplat','listsplat','writesplat','showsplat','layoutsplat','plansplat'].includes(id);
   if(!id)return;
+  const descriptions={
+    'save-local-document':['Save project','Choose where to save an editable document on this device.'],
+    'open-local-library':['Open project','Choose a file on this device.'],
+    'save-deck':['Save project','Choose where to save an editable presentation.'],
+  };
+  function desktopActions(){
+    const header=document.querySelector('header');
+    if(!header)return;
+    for(const link of header.querySelectorAll('a[href="../../index.html"],a[href="../../pages/features.html"]')){
+      if(link.closest('.eyebrow,.brand')){
+        link.removeAttribute('href');
+      }else if(!link.hidden)link.hidden=true;
+    }
+    if(id==='plansplat'){
+      for(const control of document.querySelectorAll('#connectionNote,#connectGoogle,#connectCalendar,#syncNow')){
+        if(!control.hidden)control.hidden=true;
+      }
+    }
+    for(const control of header.querySelectorAll('[data-action]')){
+      const copy=descriptions[control.dataset.action];
+      if(!copy)continue;
+      const [name,detail]=copy;
+      // Leave translated button text intact.
+      const text=control.querySelector('[data-i18n]')||control;
+      if(/^(Save Local|Open saved file|Save)$/.test(text.textContent.trim())&&!text.querySelector('svg,img')){
+        text.textContent=name;
+      }
+      control.dataset.actionDescription=detail;
+      control.setAttribute('aria-description',detail);
+      control.title=detail;
+    }
+    if(['audiosplat','imagesplat','gifsplat'].includes(id)){
+      const intro=header.querySelector('.tagline,.subtitle');
+      if(intro&&/browser/i.test(intro.textContent))intro.hidden=true;
+    }
+  }
+  desktopActions();
+  const observer=new MutationObserver(()=>desktopActions());
+  observer.observe(document.body,{childList:true,subtree:true});
+  if(desktop.profile?.id!=='desktop')return;
   const root=document.documentElement;root.classList.add('splat-desktop');root.dataset.tool=id;root.dataset.family=office?'office':'tool';
   const link=document.createElement('link');link.rel='stylesheet';link.href='/desktop/theme.css';document.head.append(link);
   function brand(){

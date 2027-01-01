@@ -7,3 +7,8 @@
 .desktop-project-bar button{background:#fff;color:#253044;border:1px solid #a9b3c0;border-radius:5px;padding:7px 12px;font:inherit;cursor:pointer}
 .desktop-project-bar button:focus-visible{outline:3px solid #3063a0;outline-offset:2px}.desktop-project-bar button:disabled{opacity:.6;cursor:wait}
 .desktop-project-bar span{flex:1;min-width:220px;font-size:12px}
+
+.installed-editor header a[hidden],.installed-editor header .tagline[hidden],
+.installed-editor header .subtitle[hidden],.installed-editor #connectionNote[hidden],
+.installed-editor #connectGoogle[hidden],.installed-editor #connectCalendar[hidden],
+.installed-editor #syncNow[hidden]{display:none!important}

@@ -18,3 +18,23 @@
 
 /* GridSplat palette for the common desktop frame. */
 :root{color:#1f2937;background:#fff}.desktop-bar{background:linear-gradient(90deg,#7c3aed,#a855f7);border-color:#5b21b6}.local-label{color:#fff}.desktop-footer{background:#faf7ff;border-color:#ddd6fe;color:#5b21b6}#homeButton[aria-current]{border-color:#faa634;color:#fff}#appsMenu nav{background:#fff;border-color:#ddd6fe}#appsMenu nav button{color:#1f2937}#appsMenu nav button:hover{background:#faf7ff}#appsMenu nav button[aria-current=page]{background:#f5f0ff;color:#5b21b6;border-color:#7c3aed}.home-app{border-color:#ddd6fe}.home-app:hover{background:#faf7ff;border-color:#7c3aed}:focus-visible{outline-color:#faa634}dialog{border-color:#ddd6fe}dialog button{background:#7c3aed}#keepWorking{background:#f5f0ff;color:#5b21b6}
+
+/* Session indicators contain app names only and never persist to disk. */
+#projectState{max-width:28vw;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:13px}
+#projectState.pending{background:#fff3bf;color:#522e00;border-radius:6px;padding:5px 9px}
+.session-actions,#openNow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.session-actions{font-size:13px;color:#45415e;margin-top:4px}
+.session-actions button{border:1px solid #c9bfe8;border-radius:8px;background:white;color:#47248f;font:inherit;font-weight:650;padding:8px 13px;min-height:40px}
+.session-actions button:hover{background:#f2edff}
+#openProject{background:#5b21b6;color:white}
+#openNow{flex-basis:100%;align-self:auto}
+#openNow[hidden]{display:none}
+#openNow button.has-unsaved{color:#763700;background:#fff8e2}
+.session-actions button:focus-visible,.desktop-bar :focus-visible,.home-app:focus-visible{outline:3px solid #00786d;outline-offset:3px;box-shadow:0 0 0 3px white}
+@media(max-width:900px){#projectState.pending{display:block;font-size:12px;max-width:21vw}.desktop-bar{gap:8px}}
+@media(max-width:740px){.session-actions{margin:18px auto;text-align:center}#projectState.pending{max-width:45vw}}
+
+body{grid-template-columns:minmax(0,1fr)}
+#workspaces,.desktop-bar,.desktop-footer,#desktopStatus{min-width:0}
+#desktopStatus{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#desktopVersion{flex-shrink:0}

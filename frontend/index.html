@@ -12,7 +12,7 @@
   <header class="desktop-bar">
     <a class="desktop-brand" href="#home" aria-label="SplatWorks Desktop home">SplatWorks <span>Desktop</span></a>
     <button id="homeButton" type="button" hidden>Home</button><details id="appsMenu"><summary>Apps <span id="currentApp">Choose an app</span></summary><nav id="tools" aria-label="Installed tools"></nav></details>
-    <span class="local-label">Files stay on this device</span>
+    <span class="local-label" id="projectState" role="status">Files stay on this device</span>
     <button id="settingsButton" type="button">Settings</button><button id="helpButton" type="button">Help</button>
   </header>
   <main id="workspaces" aria-label="Tool workspace">
@@ -21,7 +21,12 @@
         <div class="home-center"><img src="/assets/brand/SplatWorks_logo.png" alt="SplatWorks" width="220" height="220"><h1 id="homeTitle">What would you like to make?</h1><p>Choose an app to begin.</p></div>
         <div id="homeApps" aria-label="Choose an app"></div>
       </div>
-      <p class="home-note">Your apps work locally. Return Home anytime; your work stays open.</p>
+      <div class="session-actions">
+        <button id="openProject" type="button">Open project…</button>
+        <input id="projectFile" type="file" hidden accept=".json,.layoutsplat,.epub,.doc,.docx,.odt,.pptx,.odp,.xlsx,.ods">
+        <span id="openHint">Choose an office file. For media and PDFs, open the app above.</span>
+        <div role="group" id="openNow" aria-label="Open workspaces" hidden></div>
+      </div>
     </section>
   </main>
   <footer class="desktop-footer"><span id="desktopStatus" role="status" aria-live="polite">Starting local tools…</span><span id="desktopVersion"></span></footer>

@@ -1,8 +1,8 @@
-SplatWorks Desktop brings all fourteen apps together in one installation. This update fixes a startup problem in LayoutSplat and refreshes dependencies for the office and media tools.
+Open saved office projects directly from Home. The **Open now** list shows the apps you used in this session and flags unsaved changes. It clears when you quit.
 
-- You can resize the window while LayoutSplat opens a publication. It now waits for the first page layout before redrawing.
-- GridSplat includes the updated Papa Parse CSV library. The office and media tools include refreshed build dependencies.
-- Browser checks now exercise the full suite directly and wait for standalone editors to finish loading.
+- WriteSplat distinguishes a project file on your device from a copy kept in a browser.
+- The app header reports unsaved work and save outcomes. Save an editable project before exporting a finished copy.
+- PlanSplat removes unavailable connection prompts. GridSplat keeps keyboard focus inside dialogs. The desktop shell keeps its own Home navigation separate from browser links.
 
 ## Choose a download
 

@@ -39,6 +39,9 @@
   },true);
   window.open=(url)=>{if(url)void desktop.openLink(new URL(url,location.href).href);return null;};
   document.addEventListener('DOMContentLoaded',()=>{
+    // Keep tool-specific help. Navigation back to the web catalog does not
+    // belong in an installed workspace, even in an individual app.
+    document.documentElement.classList.add('installed-editor');
     const theme=document.createElement('script');theme.src='/desktop/theme.js';document.head.append(theme);
     const id=desktop.toolId(location.pathname);
     if(id==='ciphersplat')desktop.registerCommands(id,{open:()=>document.getElementById('chooseFiles')?.click(),save:()=>{const result=document.getElementById('resultPanel');if(result&&!result.classList.contains('hidden'))document.getElementById('downloadResult')?.click();else desktop.status('Encrypt or unlock something before saving a result.');}});
