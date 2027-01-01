@@ -1,3 +1,23 @@
+# Desktop and standalone release candidates
+
+- [SplatWorks Desktop 1.0.0-rc.23](https://github.com/mguhlin/splatworks-desktop/releases/tag/v1.0.0-rc.23) · [Release checks](https://github.com/mguhlin/splatworks-desktop/actions/runs/53199774363)
+- [Six standalone apps 1.0.0-rc.8](https://github.com/mguhlin/splatworks-desktop/releases/tag/tools-v1.0.0-rc.8) · [Release checks](https://github.com/mguhlin/splatworks-desktop/actions/runs/53199774567)
+
+Both tags point at `3326a66`. This differs from `59712b1` only in release notes.
+The suite now includes the LayoutSplat startup fix, the GridSplat CSV library
+update and refreshed office and media dependencies. The browser tests start
+the full suite directly and wait for standalone editor scripts.
+
+Both tag workflows passed 188 browser tests each. Native and packaging checks
+passed on Windows, macOS and Linux. All 98 public assets responded to download
+requests. All 49 published SHA-256 files matched GitHub's uploaded payload
+digests. The website catalog and update guide live in mguhlin/drawsplat.
+
+Keep these releases marked as previews. Automated checks do not establish
+publisher signing, Apple notarization or physical-device qualification.
+
+## Previous releases
+
 # Published distribution security refresh
 
 The fourteen-app suite is [v1.0.0-rc.22](https://github.com/mguhlin/splatworks-desktop/releases/tag/v1.0.0-rc.22).
