@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mguhlin/drawsplat",
-  "revision": "440e504962412f34512e07fd2244a9fc948972c4",
+  "revision": "7f732c848904f4ca23b90a33410d13efa6bd394f",
   "tools": [
     "pdfsplat",
     "ciphersplat",
@@ -608,7 +608,7 @@
     "splatworks/layoutsplat/TEMPLATE_ARTWORK_LICENSE.txt": "668413fd2892f12869bee72dda1749a9346fc455ddc9b2e187b8f3b976fc5e75",
     "splatworks/layoutsplat/THIRD_PARTY_NOTICES.md": "cf9b26d5fba13096a0662570627e639b83e4f4d24d2dff892c23ff556c8eb43e",
     "splatworks/layoutsplat/animation-export.mjs": "b025a84734bfd97cb82e10973ff2be8c4f627115902ab6757cd93f2a7066cedc",
-    "splatworks/layoutsplat/app.mjs": "0b85193b1f4bd91d62bde7dd22fe3ac80688bcbd2859a3e474269d7b5563e78c",
+    "splatworks/layoutsplat/app.mjs": "b28b2fe37cc27ba281668d5d1c4e30a700178fb95e35809d7982955be6c78c79",
     "splatworks/layoutsplat/artwork-import.mjs": "a0df77b473b523e10ec078f5cb4939012e87962bc2e9fd60ab8cdde3976ecd4b",
     "splatworks/layoutsplat/background-library.mjs": "2eac9631a72ea40094b036a97581678e49db8e29d8f447ef4be8086b64bbc341",
     "splatworks/layoutsplat/book-catalog.mjs": "cd386db50c6983adaa6ed4bceacff9d2eed92d2beae6b70c9e387970a020a5f8",
